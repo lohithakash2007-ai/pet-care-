@@ -1,0 +1,6 @@
+target/
+uploads/*
+!.gitkeep
+.env
+.maven.zip
+apache-maven-*/

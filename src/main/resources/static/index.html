@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PawCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark">P</span><span>PawCare</span></div>
+  <nav id="nav">
+    <button class="nav-item active" data-page="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></button>
+    <button class="nav-item" data-page="pets"><i data-lucide="paw-print"></i><span>My Pets</span></button>
+    <button class="nav-item" data-page="feeding"><i data-lucide="utensils"></i><span>Feeding</span></button>
+    <button class="nav-item" data-page="appointments"><i data-lucide="calendar-days"></i><span>Appointments</span></button>
+    <button class="nav-item" data-page="reminders"><i data-lucide="bell"></i><span>Reminders</span></button>
+    <button class="nav-item" data-page="medical"><i data-lucide="stethoscope"></i><span>Medical Records</span></button>
+    <button class="nav-item" data-page="health"><i data-lucide="heart-pulse"></i><span>Health Tracker</span></button>
+    <button class="nav-item" data-page="grooming"><i data-lucide="scissors"></i><span>Grooming</span></button>
+    <button class="nav-item" data-page="inventory"><i data-lucide="package"></i><span>Food Inventory</span></button>
+    <button class="nav-item" data-page="expenses"><i data-lucide="receipt-text"></i><span>Expenses</span></button>
+    <button class="nav-item" data-page="checklist"><i data-lucide="list-checks"></i><span>Daily Checklist</span></button>
+    <button class="nav-item" data-page="assistant"><i data-lucide="sparkles"></i><span>AI Assistant</span></button>
+    <button class="nav-item" data-page="settings"><i data-lucide="settings"></i><span>Settings</span></button>
+  </nav>
+  <div class="profile"><div class="avatar">DM</div><div><strong>Demo Member</strong><small>Pet owner</small></div></div>
+</aside>
+<main>
+  <header class="topbar"><button id="menuBtn" class="icon-button"><i data-lucide="menu"></i></button><div class="date" id="today"></div><button id="notificationBtn" class="icon-button"><i data-lucide="bell"></i><span id="notificationDot"></span></button></header>
+  <div id="toast" class="toast"></div>
+
+  <section id="dashboard" class="page active">
+    <div class="page-heading"><div><p class="eyebrow">Overview</p><h1>Good morning</h1></div><button class="primary" onclick="openForm('pet')"><i data-lucide="plus"></i>Add pet</button></div>
+    <div class="stat-grid">
+      <article class="stat"><i data-lucide="paw-print"></i><div><span>Registered pets</span><strong id="petsCount">-</strong></div></article>
+      <article class="stat"><i data-lucide="utensils"></i><div><span>Today's feeding</span><strong id="feedingCount">-</strong></div></article>
+      <article class="stat"><i data-lucide="calendar-days"></i><div><span>Upcoming visits</span><strong id="apptCount">-</strong></div></article>
+      <article class="stat"><i data-lucide="bell-ring"></i><div><span>Pending reminders</span><strong id="reminderCount">-</strong></div></article>
+    </div>
+    <div class="dashboard-grid">
+      <article class="panel wide"><div class="panel-heading"><h2>Monthly expenses</h2><strong id="expenseTotal">-</strong></div><canvas id="expenseChart"></canvas></article>
+      <article class="panel"><div class="panel-heading"><h2>Needs attention</h2></div><div id="attentionList" class="attention-list"></div></article>
+      <article class="panel"><div class="panel-heading"><h2>Upcoming schedule</h2></div><div id="scheduleList"></div></article>
+      <article class="panel wide"><div class="panel-heading"><h2>Pet weight history</h2></div><canvas id="weightChart"></canvas></article>
+    </div>
+  </section>
+
+  <section id="pets" class="page"><div class="page-heading"><div><p class="eyebrow">Your family</p><h1>My Pets</h1></div><button class="primary" onclick="openForm('pet')"><i data-lucide="plus"></i>Add pet</button></div><div id="petGrid" class="card-grid"></div></section>
+  <section id="feeding" class="page"><div class="page-heading"><div><p class="eyebrow">Nutrition</p><h1>Feeding</h1></div><button class="primary" onclick="openForm('feeding')"><i data-lucide="plus"></i>Schedule feeding</button></div><div id="feedingList" class="data-list"></div></section>
+  <section id="appointments" class="page"><div class="page-heading"><div><p class="eyebrow">Veterinary care</p><h1>Appointments</h1></div><button class="primary" onclick="openForm('appointment')"><i data-lucide="plus"></i>Book appointment</button></div><div id="appointmentList" class="data-list"></div></section>
+  <section id="reminders" class="page"><div class="page-heading"><div><p class="eyebrow">Priority queue</p><h1>Reminders</h1></div><button class="primary" onclick="openForm('reminder')"><i data-lucide="plus"></i>Create reminder</button></div><div id="reminderList" class="data-list"></div></section>
+  <section id="medical" class="page"><div class="page-heading"><div><p class="eyebrow">Care history</p><h1>Medical Records</h1></div><button class="primary" onclick="openForm('medical')"><i data-lucide="plus"></i>Add record</button></div><div id="medicalList" class="data-list"></div></section>
+  <section id="health" class="page"><div class="page-heading"><div><p class="eyebrow">Health monitoring</p><h1>Health Tracker</h1></div><button class="primary" onclick="openForm('health')"><i data-lucide="plus"></i>Add health record</button></div><div id="healthList" class="data-list"></div></section>
+  <section id="grooming" class="page"><div class="page-heading"><div><p class="eyebrow">Hygiene</p><h1>Grooming</h1></div><button class="primary" onclick="openForm('grooming')"><i data-lucide="plus"></i>Schedule grooming</button></div><div id="groomingList" class="data-list"></div></section>
+  <section id="inventory" class="page"><div class="page-heading"><div><p class="eyebrow">Supplies</p><h1>Food Inventory</h1></div><button class="primary" onclick="openForm('inventory')"><i data-lucide="plus"></i>Add food</button></div><div id="inventoryList" class="data-list"></div></section>
+  <section id="expenses" class="page"><div class="page-heading"><div><p class="eyebrow">Spending</p><h1>Expenses</h1></div><button class="primary" onclick="openForm('expense')"><i data-lucide="plus"></i>Add expense</button></div><div id="expenseList" class="data-list"></div></section>
+  <section id="checklist" class="page"><div class="page-heading"><div><p class="eyebrow" id="checkDate"></p><h1>Daily Checklist</h1></div><button class="primary" onclick="openForm('checklist')"><i data-lucide="plus"></i>Add task</button></div><div id="checklistList" class="checklist"></div></section>
+  <section id="assistant" class="page"><div class="page-heading"><div><p class="eyebrow">Pet care help</p><h1>AI Assistant</h1></div></div><div class="assistant"><div id="chatMessages" class="chat-messages"><div class="chat assistant-message">Hello! I can explain general pet-care routines and reminder schedules. For health concerns, consult a qualified veterinarian.</div></div><form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Ask about feeding, grooming, or routines..." required><button class="primary"><i data-lucide="send"></i></button></form></div></section>
+  <section id="settings" class="page"><div class="page-heading"><div><p class="eyebrow">Preferences</p><h1>Settings</h1></div></div><article class="panel"><h2>Account</h2><p>PawCare reads MySQL connection settings from environment variables: <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_NAME</code>, <code>DB_USER</code>, and <code>DB_PASSWORD</code>.</p><button class="secondary" onclick="logout()">Sign out</button></article></section>
+</main>
+<div id="modal" class="modal" aria-hidden="true"><div class="modal-card"><button class="modal-close" onclick="closeModal()"><i data-lucide="x"></i></button><h2 id="modalTitle"></h2><form id="modalForm"></form></div></div>
+<script src="/script.js"></script>
+</body>
+</html>
